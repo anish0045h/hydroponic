@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="static/css/services.css">
+  <title>Plant Disease Detection</title>
+
+  <style>
+    input[type="file"] {
+      padding: 10px 20px;
+      border-radius: 50px;
+      border: 2px solid #307df0;
+      font-size: 18px;
+      background-color: #f5f5f5;
+      color: #333;
+      transition: all 0.2s ease-in-out;
+    }
+
+    input[type="file"]:focus {
+      box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.2);
+    }
+
+    .card-rounded-max {
+      border-radius: 20px
+    }
+
+    .card-with-shadow {
+      border-width: 0;
+      box-shadow: 0 0 40px rgba(0, 0, 0, .102)
+    }
+
+    .btn-outline-primary {
+      border-color: #0f70e6;
+      color: #0f70e6
+    }
+
+    .btn-outline-primary:hover {
+      background-color: #0f70e6;
+      border-color: #0f70e6;
+      color: #fff
+    }
+
+    .btn-outline-primary:focus {
+      box-shadow: 0 0 0 .2rem rgba(15, 112, 230, .5)
+    }
+  </style>
+</head>
+
+<body>
+  {% include 'nav.html' %}
+  {% block content %}{% endblock %}
+
+  <!-- introductory section -->
+  <div class="intro-container">
+    <h1 class="intro-title">Welcome to our Plant Disease Detection System</h1>
+    <p class="intro-text">Our system uses machine learning algorithms to accurately diagnose <br> and identify plant
+      diseases. With our system, you can quickly and easily detect any potential diseases in your plants, saving you
+      time and resources.</p>
+  </div>
+
+  <!-- upload form -->
+  <center>
+    <div class="empty-state" data-v-06851998="">
+      <h1 class="d-flex justify-content-center" data-v-06851998="" style="margin-top: 20px;
+      font-size: 36px;
+      font-weight: bold;
+      text-align: center;
+      color: #333;">
+        <span class="col-sm-9 d-block" data-v-06851998="">Upload Leaf Image To Predict</span>
+      </h1>
+      <div class="mx-auto mt-5" data-v-06851998="" style="max-width: 600px;">
+        <div class="card card-with-shadow card-rounded-max card-without-border upload-widget-card" data-v-0f3bcab4=""
+          data-v-06851998="">
+          <div class="card-body text-center" data-v-0f3bcab4="">
+            <div class="mt-5 mb-4 d-none d-md-block" data-v-0f3bcab4="">
+              <button class="btn btn-lg d-inline font-bold">
+                <img src="/img/upload.png" width="80" alt="">
+              </button>
+            </div>
+            <div class="container-fluid details">
+              <form action="/predict" method="post" enctype="multipart/form-data" onsubmit="showloading()">
+                <input type="file" name="image" class="upload" required>
+                <input class="btn btn-outline-primary btn-sm px-6 m-3" type="submit" value="Predict">
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- live capture section -->
+     <!--
+    <hr style="width:80%; margin-top:50px; margin-bottom:30px;">
+    <h2 style="text-align:center;">OR Capture Image Using Webcam</h2>
+
+    <div style="text-align:center; margin: 20px;">
+      <video id="video" width="400" height="300" autoplay style="border:2px solid #0f70e6; border-radius:10px;"></video>
+      <br><br>
+      <button id="captureBtn" class="btn btn-outline-primary">Capture</button>
+      <canvas id="canvas" width="400" height="300" style="display:none;"></canvas>
+      <form id="captureForm" method="post" action="/capture">
+        <input type="hidden" name="image" id="capturedImage">
+        <br>
+        <input type="submit" class="btn btn-outline-primary" value="Predict Live">
+      </form>
+    </div>
+  </center>
+  -->
+
+  <br><br><br>
+
+  <!-- services section -->
+  <section class="crop-section">
+    <div class="crop-card">
+      <img src="static/Images/tomatto.jpg" alt="Crop 1">
+      <div class="crop-details">
+        <h3>Tomato</h3>
+        <p>A juicy and nutritious fruit commonly used in cooking and enjoyed raw in salads. Tomatoes are rich in
+          vitamins A and C, potassium, and lycopene, and can be grown in various climates.</p>
+      </div>
+    </div>
+
+    <div class="crop-card">
+      <img src="static/Images/cauliflower.jpg" alt="Crop 2">
+      <div class="crop-details">
+        <h3>Cauliflower</h3>
+        <p>A versatile, nutrient-dense vegetable that can be eaten cooked or raw. Cauliflower is a good source of
+          vitamin C, fiber, and antioxidants, and can substitute for rice or potatoes in low-carb diets.</p>
+      </div>
+    </div>
+
+    <div class="crop-card">
+      <img src="static/Images/pepperbell.jpg" alt="Crop 3">
+      <div class="crop-details">
+        <h3>Pepper Bell</h3>
+        <p>A colorful and crunchy vegetable that adds flavor and nutrition to many dishes. Bell peppers are high in
+          vitamin C, potassium, and antioxidants. They can be eaten raw or cooked and are a global cuisine staple.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- technology section -->
+  <section class="pesticide-service">
+    <div class="overlay"></div>
+    <div class="container">
+      <h2>Our Technology</h2>
+      <p>We use advanced artificial intelligence and deep learning models like CNN and ResNet50 to accurately detect plant diseases from leaf images. Our system analyzes key visual features to deliver fast and reliable results. Based on the prediction, it provides safe and effective treatment recommendations tailored to the identified disease.</p>
+    </div>
+  </section>
+  <!--
+  criteria section 
+  <section class="pesticide-criteria">
+    <div class="pesticide-text">
+      <h2>CRITERIA</h2>
+      <p>When recommending pesticides, we analyze factors such as crop type, disease stage, severity, and
+        environmental/health concerns. Our AI ensures each solution is both effective and safe, supporting healthier
+        crops and sustainable farming.</p>
+    </div>
+    <div class="pesticide-image">
+      <img src="static/Images/criteria.jpg" alt="Criteria Image">
+    </div>
+  </section>
+  -->
+
+  <!-- webcam JS -->
+  <script>
+    const video = document.getElementById('video');
+    const canvas = document.getElementById('canvas');
+    const captureBtn = document.getElementById('captureBtn');
+    const capturedImage = document.getElementById('capturedImage');
+
+    // Ask permission to use camera
+    navigator.mediaDevices.getUserMedia({ video: true })
+      .then(stream => {
+        video.srcObject = stream;
+      })
+      .catch(err => {
+        console.error("Camera access denied: ", err);
+        alert("Camera access is required for live capture.");
+      });
+
+    // Capture photo and store as Base64
+    captureBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+      const context = canvas.getContext('2d');
+      context.drawImage(video, 0, 0, canvas.width, canvas.height);
+      const dataURL = canvas.toDataURL('image/jpeg');
+      capturedImage.value = dataURL;
+      alert('✅ Image captured! Click "Predict Live" to analyze.');
+    });
+  </script>
+
+  <script src="static/js/services.js"></script>
+</body>
+</html>
